@@ -1,8 +1,8 @@
-require('dotenv').config({ path: '.env' });
-require('dotenv').config({ path: '.env.local', override: true });
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
+require('dotenv').config({ path: path.join(__dirname, '.env.local'), override: true });
 
 const express = require('express');
-const path = require('path');
 
 const waitlist = require('./api/waitlist');
 const adminSignup = require('./api/admin/signup');
@@ -81,6 +81,14 @@ app.use(['/server.js', '/package.json', '/package-lock.json', '/.env'], (_req, r
 });
 
 app.use(express.static(root, { extensions: ['html'] }));
+
+const requiredEnv = ['MONGODB_URI', 'JWT_SECRET'];
+const missingEnv = requiredEnv.filter((key) => !process.env[key]);
+if (missingEnv.length) {
+  console.warn(`[WeFundCo] Missing env: ${missingEnv.join(', ')}. Check .env.local next to server.js and restart.`);
+} else {
+  console.log('[WeFundCo] Env loaded (MONGODB_URI, JWT_SECRET OK)');
+}
 
 const port = Number(process.env.PORT || 3000);
 const server = app.listen(port, () => {

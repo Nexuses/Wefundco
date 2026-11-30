@@ -560,9 +560,11 @@
       <input type="text" id="waitlistLinkedIn" name="linkedin" autocomplete="url" maxlength="300" placeholder="LinkedIn profile URL" aria-label="LinkedIn" required />
       <button type="submit" class="btn btn--dark wfc-modal__profile-submit">Save details</button>
       <p class="wfc-modal__profile-msg" id="waitlistProfileMsg" aria-live="polite"></p>
+      <div class="wfc-modal__follow-social wfc-modal__follow-social--in-form" aria-label="Follow WeFundCo">
+        ${followSocialLinksHtml()}
+      </div>
     </form>
     <div class="wfc-modal__follow" id="waitlistFollow" hidden>
-      <p class="wfc-modal__follow-label">Follow WeFundCo</p>
       <p class="wfc-modal__follow-hint">Stay close while we get ready. Find us on the channels below.</p>
       <div class="wfc-modal__follow-social">
         ${followSocialLinksHtml()}
@@ -658,9 +660,12 @@
 
     const profileForm = $('#waitlistProfileForm', waitlistSuccessModal);
     const followEl = $('#waitlistFollow', waitlistSuccessModal);
-    const showFollow = alreadyJoined && hasProfile;
-    if (profileForm) profileForm.hidden = showFollow;
-    if (followEl) followEl.hidden = !showFollow;
+    const showFollowOnly = alreadyJoined && hasProfile;
+    if (profileForm) profileForm.hidden = showFollowOnly;
+    if (followEl) {
+      followEl.hidden = !showFollowOnly;
+      followEl.classList.remove('is-compact');
+    }
     wireFollowSocialIcons(waitlistSuccessModal);
 
     const tick = $('.wfc-modal__tick', waitlistSuccessModal);
@@ -673,7 +678,7 @@
     waitlistSuccessModal.classList.add('is-open');
     waitlistSuccessModal.setAttribute('aria-hidden', 'false');
     syncModalLock();
-    if (showFollow) {
+    if (showFollowOnly) {
       const firstSocial = $('.wfc-modal__follow-social a', waitlistSuccessModal);
       if (firstSocial) firstSocial.focus();
     } else {

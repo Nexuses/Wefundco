@@ -841,24 +841,34 @@ ul{margin:0;padding:0;list-style:none}
    ========================================================= */
 .wfc-modal{
   position:fixed;inset:0;z-index:100;
-  display:flex;align-items:center;justify-content:center;
-  padding:24px;
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));
+  overflow-x:hidden;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
   opacity:0;visibility:hidden;
   transition:opacity .3s ease,visibility .3s ease;
 }
+.wfc-modal::-webkit-scrollbar{display:none;width:0;height:0}
 .wfc-modal.is-open{opacity:1;visibility:visible}
 body.modal-open{overflow:hidden}
 .wfc-modal__backdrop{
-  position:absolute;inset:0;
+  position:fixed;inset:0;
   background:rgba(0,20,56,.55);
   backdrop-filter:blur(4px);
 }
 .wfc-modal__card{
   position:relative;z-index:1;
   width:min(480px,100%);
+  margin-block:auto;
+  max-height:none;
+  overflow:visible;
   background:var(--white);
   border-radius:var(--r-xl);
-  padding:clamp(32px,5vw,48px);
+  padding:clamp(28px,4vw,40px) clamp(20px,4vw,40px);
   text-align:center;
   box-shadow:
     0 24px 64px rgba(0,20,56,.18),
